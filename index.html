@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group 1 Assignment | Hi-lee Favoured</title>
+    <style>
+        :root {
+            --primary-blue: #1a2a6c;
+            --accent-gold: #b08d57;
+            --text-dark: #333333;
+            --light-gray: #f1f5ff;
+            --surface: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(circle at top, rgba(26, 42, 108, 0.14), transparent 40%),
+                        linear-gradient(180deg, #f7f9ff 0%, #e9eefc 100%);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .bio-card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 760px;
+            border-radius: 28px;
+            box-shadow: 0 24px 80px rgba(16, 40, 90, 0.12);
+            overflow: hidden;
+            border: 1px solid rgba(26,42,108,0.08);
+        }
+
+        .assignment-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(176, 141, 87, 0.12);
+            color: var(--primary-blue);
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .hero-buttons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 140px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero-buttons a.primary {
+            background: var(--primary-blue);
+            color: white;
+            box-shadow: 0 12px 28px rgba(26, 42, 108, 0.22);
+        }
+
+        .hero-buttons a.secondary {
+            background: rgba(26, 42, 108, 0.06);
+            color: var(--primary-blue);
+        }
+
+        .hero-buttons a:hover {
+            transform: translateY(-2px);
+        }
+
+        .header {
+            padding: 36px 22px 24px;
+            text-align: center;
+            background: linear-gradient(135deg, #f7f9ff 0%, #ffffff 100%);
+        }
+
+        .profile-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(176, 141, 87, 0.95);
+            box-shadow: 0 18px 40px rgba(26, 42, 108, 0.18);
+            display: block;
+            margin: 0 auto 18px;
+            background: white;
+        }
+
+        .name {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin: 0 0 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #4a5568;
+            margin: 0 auto 18px;
+            max-width: 320px;
+            line-height: 1.6;
+        }
+
+        .tagline-card {
+            display: inline-block;
+            margin: 0 auto;
+            padding: 14px 18px;
+            border-radius: 20px;
+            background: rgba(26, 42, 108, 0.07);
+            color: var(--primary-blue);
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .roles-list {
+            margin: 24px 20px;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .role-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--primary-blue);
+            background: #eef2ff;
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(26, 42, 108, 0.07);
+        }
+
+        .role-item::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            margin-right: 10px;
+        }
+
+        .assignment-details {
+            margin: 0 20px 22px;
+            padding: 0;
+            border-radius: 22px;
+            background: #f7f9ff;
+            color: #2f3f63;
+            box-shadow: inset 0 0 0 1px rgba(26, 42, 108, 0.05);
+            overflow: hidden;
+        }
+
+        .tabs-list {
+            display: flex;
+            gap: 12px;
+            padding: 18px 20px 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            border: none;
+            border-radius: 999px;
+            background: transparent;
+            color: #5a6b8d;
+            cursor: pointer;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .tab-button.active,
+        .tab-button:hover {
+            background: white;
+            color: var(--primary-blue);
+            box-shadow: 0 8px 18px rgba(26, 42, 108, 0.08);
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 20px 24px 28px;
+            line-height: 1.7;
+            font-size: 14px;
+            color: #2f3f63;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel h3 {
+            margin-top: 0;
+            color: var(--primary-blue);
+            font-size: 18px;
+        }
+
+        .tab-panel p {
+            margin: 0 0 12px;
+        }
+
+        .passion-statement {
+            padding: 20px 30px;
+            font-style: italic;
+            color: #555;
+            line-height: 1.6;
+            border-left: 4px solid var(--accent-gold);
+            margin: 10px 30px;
+            background: #fffdf9;
+        }
+
+        .contact-footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .contact-footer a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        .contact-footer a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 1fr 1fr;
+            text-align: left;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .contact-grid strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #f8f9fa;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .social-links a {
+            color: var(--primary-blue);
+            background: white;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(26, 42, 108, 0.12);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-1px);
+            transition: transform 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bio-card">
+        <div class="header">
+            <div class="assignment-banner">Group 1 Collaborative Assignment</div>
+            <img src="Images/IMG-20260223-WA0010.jpg" alt="Hi-lee favoured profile photo" class="profile-photo">
+            <h1 class="name">Hi-lee favoured</h1>
+            <p class="subtitle">An interactive landing page presentation built for our collaborative assignment. This page showcases the team, the project story, and the professional profile in a polished digital format.</p>
+            <div class="hero-buttons">
+                <a href="#project" class="primary">View Assignment</a>
+                <a href="#contact" class="secondary">Contact Group</a>
+            </div>
+        </div>
+
+        <ul class="roles-list">
+            <li class="role-item">Educator</li>
+            <li class="role-item">Author</li>
+            <li class="role-item">Researcher</li>
+            <li class="role-item">Counsellor</li>
+            <li class="role-item">Web Developer</li>
+        </ul>
+
+        <div class="assignment-details" id="project">
+            <div class="tabs-list" role="tablist">
+                <button class="tab-button active" data-tab="repo" type="button">Repository</button>
+                <button class="tab-button" data-tab="workflow" type="button">Workflow</button>
+                <button class="tab-button" data-tab="review" type="button">Review</button>
+            </div>
+            <div class="tab-panel active" id="repo" role="tabpanel">
+                <h3>Repository Setup</h3>
+                <p>1. Create a repository for the assignment.</p>
+                <p>2. Invite your team members to collaborate on the repository.</p>
+                <p>3. Push your profile files and landing page content to the repository.</p>
+            </div>
+            <div class="tab-panel" id="workflow" role="tabpanel">
+                <h3>Git Workflow</h3>
+                <p>4. Clone the repository locally so every team member can work on it.</p>
+                <p>5. Push your latest changes to Git after updating the profile page.</p>
+                <p>6. Create a pull request for your changes so the team can review them.</p>
+            </div>
+            <div class="tab-panel" id="review" role="tabpanel">
+                <h3>Review & Merge</h3>
+                <p>7. Review the pull request with your team to check the work and fix any issues.</p>
+                <p>8. Merge the pull request into the main branch once the review is approved.</p>
+            </div>
+        </div>
+
+        <div class="passion-statement">
+            "Driven with passion to make life more meaningful and comfortable with tech."
+        </div>
+
+        <div class="contact-footer" id="contact">
+            <div class="contact-grid">
+                <div>
+                    <strong>Phone</strong>
+                    09130651809
+                </div>
+                <div>
+                    <strong>Email</strong>
+                    <a href="mailto:favouretimesq2@gmail.com">favouretimesq2@gmail.com</a>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#">LinkedIn</a>
+                <a href="#">Portfolio</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const target = button.dataset.tab;
+
+                tabButtons.forEach(btn => btn.classList.toggle('active', btn === button));
+                tabPanels.forEach(panel => panel.classList.toggle('active', panel.id === target));
+            });
+        });
+    </script>
+</body>
+</html>
